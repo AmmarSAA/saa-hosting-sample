@@ -1,5 +1,0 @@
-CREATE TABLE IF NOT EXISTS `visitors` (
-  `id` INT PRIMARY KEY AUTO_INCREMENT,
-  `visited_at` DATETIME DEFAULT CURRENT_TIMESTAMP
-);
-INSERT INTO `visitors` (`visited_at`) VALUES (NOW());
