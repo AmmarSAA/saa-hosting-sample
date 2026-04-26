@@ -65,22 +65,19 @@
         }
       } catch (Exception $e) {}
 
-      if (empty($posts)):
-        // Fallback static posts
-        $posts = [
-          ['post_title' => 'Welcome to SAA Hosting', 'post_content' => 'This site was deployed automatically using SAA Hosting one-click GitHub deployment. Connect your GitHub account and deploy any repository to your free subdomain.', 'post_date' => date('Y-m-d H:i:s')],
-          ['post_title' => 'Getting Started with Free Hosting', 'post_content' => 'SAA Hosting gives you a free subdomain on ammarsaa.com, 5 GB storage, free SSL, and cPanel access. Deploy WordPress, static sites, or any PHP project.', 'post_date' => date('Y-m-d H:i:s', strtotime('-1 day'))],
-        ];
-      endif;
-
-      foreach ($posts as $post): ?>
+      if (empty($posts)): ?>
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 text-center text-gray-400">
+        <i class="fas fa-database text-3xl mb-3 block"></i>
+        <p>No posts found. Make sure your database is configured.</p>
+      </div>
+      <?php else: foreach ($posts as $post): ?>
       <article class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 shadow-sm">
         <h3 class="text-xl font-bold mb-2"><?= htmlspecialchars($post['post_title']) ?></h3>
         <p class="text-gray-500 dark:text-gray-400 text-sm mb-3"><i class="far fa-calendar me-1"></i><?= date('M d, Y', strtotime($post['post_date'])) ?></p>
         <p class="text-gray-600 dark:text-gray-300"><?= htmlspecialchars($post['post_content']) ?></p>
         <a href="#" class="inline-block mt-4 text-blue-500 hover:underline text-sm font-medium">Read more →</a>
       </article>
-      <?php endforeach; ?>
+      <?php endforeach; endif; ?>
     </div>
 
     <!-- Sidebar -->
